@@ -13,6 +13,10 @@ if errorlevel 1 goto :no_winget
 echo Installing yt-dlp, ffmpeg and Deno. Please wait...
 echo.
 winget install -e --id yt-dlp.yt-dlp --accept-source-agreements --accept-package-agreements
+echo.
+winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements
+echo.
+winget install -e --id DenoLand.Deno --accept-source-agreements --accept-package-agreements
 
 echo.
 echo ==========================================
