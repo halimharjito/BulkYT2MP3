@@ -23,7 +23,7 @@ echo ==========================================
 echo  Setup finished.
 echo ==========================================
 echo.
-echo IMPORTANT: Close this window, then run download_playlist.bat.
+echo IMPORTANT: Close this window, then run bulkytmp3.bat.
 echo If it says yt-dlp or ffmpeg is not found, restart your PC once.
 echo.
 echo If you saw a download or timeout error above, just run this
