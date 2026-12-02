@@ -8,7 +8,8 @@ set "BASE_DIR=%USERPROFILE%\Music\YouTube Playlists"
 set "SINGLES_DIR=%USERPROFILE%\Music\YouTube Singles"
 
 :: Options shared by both modes
-set "COMMON=--ignore-errors --format bestaudio/best --extract-audio --audio-format mp3 --audio-quality 0 --embed-thumbnail --convert-thumbnails jpg --add-metadata --windows-filenames"
+set "COMMON=--ignore-errors --no-warnings --progress --console-title --print after_video:"[Info] Converting to MP3 and embedding thumbnail, please wait..." --format bestaudio/best --extract-audio --audio-format mp3 --audio-quality 0 --embed-thumbnail --convert-thumbnails jpg --add-metadata --windows-filenames"
+
 
 :: ---------- Check that the tools are installed ----------
 where yt-dlp >nul 2>&1
@@ -74,6 +75,7 @@ exit /b 0
 echo.
 echo ERROR: yt-dlp was not found. Install it with:
 echo   winget install yt-dlp.yt-dlp
+echo   winget install DenoLand.Deno
 pause
 exit /b 1
 
