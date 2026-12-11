@@ -1,43 +1,59 @@
 # BulkYT2MP3 (Windows)
 
-Simple .bat scripts that download YouTube playlists or single videos
-as MP3 files with cover art and metadata, using yt-dlp and ffmpeg.
+An all-in-one collection of Windows `.bat` scripts to download **YouTube** and **YouTube Music** playlists, albums, or single tracks as MP3 files with cover art, and organize your local music library using `yt-dlp`, `FFmpeg`, and PowerShell.
 
 ## Features
-- Playlist mode: one folder per playlist, album and track number tags
-- Single video mode: saved to a separate folder
-- Highest MP3 quality (VBR 0), embedded cover art, title/artist metadata
-- Skips already downloaded playlist items on re-runs
+- **Central Launcher (`LAUNCHER.bat`)**: Interactive menu to access all downloader, organizer, and maintenance tools in one place.
+- **YouTube & YouTube Music Downloader (`bulkytmp3.bat`)**:
+  - Supports both standard `youtube.com` and `https://youtube.com` URLs (playlists, albums, and single tracks).
+  - Playlist/Album mode: saves into a dedicated folder per playlist with album and track number tags.
+  - Single track/video mode: saves to a separate folder.
+  - Highest MP3 quality (VBR 0), embedded cover art (square cover art preserved on YouTube Music links), and title/artist metadata.
+  - Automatically skips already downloaded items on re-runs.
+- **Bulk Album Metadata Updater (`bulk_album_updater.bat`)**: Batch-update the `Album` tag across `.mp3`, `.flac`, `.m4a`, and `.wav` files via a native folder browser dialog.
+- **Bulk File Case Renamer (`bulk_case_renamer.bat`)**: Rename filenames in a folder to `lowercase`, `UPPERCASE`, `Sentence case`, or `Title Case`.
+- **Bulk Playlist Generator (`bulk_playlist_generator.bat`)**: Generate portable UTF-8 `.m3u8` playlists with custom sorting (A–Z, newest/oldest, shuffle) and optional subfolder scanning.
 
-## Setup (one time)
-1. Download this repository (green **Code** button, then **Download ZIP**)
-   and extract it.
-2. Double-click `run_this_first.bat`. It installs yt-dlp, ffmpeg and Deno
-   using winget (built into Windows 10/11).
-3. Close the window.
+## Included Scripts
 
-Manual alternative: open Command Prompt and run
+| Script | Description |
+| :--- | :--- |
+| `LAUNCHER.bat` | Main interactive hub to run any tool or update `yt-dlp` |
+| `bulkytmp3.bat` | Download YouTube & YouTube Music playlists, albums, or single tracks as MP3 |
+| `bulk_album_updater.bat` | Batch-update album metadata tags for audio files |
+| `bulk_case_renamer.bat` | Batch-rename file capitalization (`lowercase`, `UPPERCASE`, `Sentence case`, `Title Case`) |
+| `bulk_playlist_generator.bat` | Generate `.m3u8` playlists from any music folder |
+| `install_dependencies.bat` | One-time setup script to install `yt-dlp`, `FFmpeg`, and `Deno` via `winget` |
+| `uninstall.bat` | Remove installed dependencies |
 
-    winget install yt-dlp.yt-dlp
+## Setup (One-Time)
+1. Download this repository (click the green **Code** button, then **Download ZIP**) and extract it.
+2. Double-click `install_dependencies.bat` (or select option **[6]** inside `LAUNCHER.bat`). It installs `yt-dlp`, `FFmpeg`, and `Deno` using `winget` (built into Windows 10/11).
+3. Close the window once installation finishes.
+
+Manual alternative: open Command Prompt and run:
+```bat
+winget install yt-dlp.yt-dlp Gyan.FFmpeg DenoLand.Deno
+```
 
 ## Usage
-1. Double-click `download_playlist.bat`.
-2. Press **P** for a playlist or **S** for a single video.
-3. Paste the URL and press Enter.
+1. Double-click **`LAUNCHER.bat`**.
+2. Press the corresponding number key (`1`–`7`) for the tool you want to use:
+   - Press **`1`** to download YouTube / YouTube Music playlists (**P**) or single tracks (**S**).
+   - Press **`2`**–**`4`** to organize metadata, rename files, or generate `.m3u8` playlists using the folder picker dialog.
+   - Press **`5`** to quickly update `yt-dlp` if downloads fail.
 
-Output locations:
-- Playlists: `Music\YouTube Playlists\<playlist name>\`
-- Singles: `Music\YouTube Singles\`
+Default download locations:
+- **Playlists / Albums**: `Music\YouTube Playlists\<playlist name>\`
+- **Singles**: `Music\YouTube Singles\`
 
 ## Troubleshooting
-- "yt-dlp not found": close all CMD windows and reopen, or restart the PC.
-- Download or HTTP 403 errors: run `yt-dlp -U` or `winget upgrade yt-dlp.yt-dlp`.
-- Install timeout (504): GitHub was busy, run `run_this_first.bat` again.
+- **"yt-dlp not found"**: Close all CMD windows and reopen `LAUNCHER.bat`, or restart your PC.
+- **Download or HTTP 403 errors**: Open `LAUNCHER.bat` and press **`5`** to update `yt-dlp`, or run `winget upgrade yt-dlp.yt-dlp`.
+- **Install timeout (504)**: GitHub/winget servers were busy; run `install_dependencies.bat` again.
 
 ## Disclaimer
-For personal use only. Download only content you own or have permission
-to download, and respect YouTube's Terms of Service and copyright law.
-This project is not affiliated with YouTube, yt-dlp, or FFmpeg.
+For personal use only. Download only content you own or have permission to download, and respect YouTube's Terms of Service and copyright law. This project is not affiliated with YouTube, yt-dlp, or FFmpeg.
 
 ## License
 MIT
