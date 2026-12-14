@@ -4,8 +4,29 @@ title BulkYT2MP3 - All-in-One Music Utility Launcher
 
 :MAIN_MENU
 cls
+
+:: Check dependencies availability in PATH
+set "YTDLP_STATUS=MISSING"
+set "FFMPEG_STATUS=MISSING"
+set "DENO_STATUS=MISSING"
+set "MISSING_COUNT=0"
+
+where yt-dlp >nul 2>&1
+if %errorlevel%==0 (set "YTDLP_STATUS=OK") else (set /a MISSING_COUNT+=1)
+
+where ffmpeg >nul 2>&1
+if %errorlevel%==0 (set "FFMPEG_STATUS=OK") else (set /a MISSING_COUNT+=1)
+
+where deno >nul 2>&1
+if %errorlevel%==0 (set "DENO_STATUS=OK") else (set /a MISSING_COUNT+=1)
+
 echo ========================================================
 echo               BULKYT2MP3 - MAIN LAUNCHER
+echo ========================================================
+echo  Status: yt-dlp [%YTDLP_STATUS%] ^| FFmpeg [%FFMPEG_STATUS%] ^| Deno [%DENO_STATUS%]
+if %MISSING_COUNT% gtr 0 (
+    echo  [!] Missing dependencies detected. Run [6] Setup first!
+)
 echo ========================================================
 echo  [1] Download YouTube to MP3    (bulkytmp3.bat)
 echo  [2] Update Album Metadata      (bulk_album_updater.bat)
@@ -49,8 +70,7 @@ cls
 echo ========================================================
 echo                   UPDATING YT-DLP...
 echo ========================================================
-where yt-dlp >nul 2>&1
-if %errorlevel% neq 0 (
+if "%YTDLP_STATUS%"=="MISSING" (
     echo [ERROR] yt-dlp is not installed or not found in PATH.
     echo Please run Install Dependencies [6] first.
 ) else (
