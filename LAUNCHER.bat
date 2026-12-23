@@ -32,18 +32,20 @@ echo  [1] Download YouTube to MP3    (bulkytmp3.bat)
 echo  [2] Update Album Metadata      (bulk_album_updater.bat)
 echo  [3] Rename File Case           (bulk_case_renamer.bat)
 echo  [4] Generate Playlist (.m3u8)  (bulk_playlist_generator.bat)
+echo  [5] Find and save the lyrics   (lyrics_finder.bat) (BETA)
 echo --------------------------------------------------------
-echo  [5] Update yt-dlp              (Fix download errors)
-echo  [6] Install Dependencies       (install_dependencies.bat)
-echo  [7] Uninstall Tools            (uninstall.bat)
+echo  [6] Update yt-dlp              (Fix download errors)
+echo  [7] Install Dependencies       (install_dependencies.bat)
+echo  [8] Uninstall Tools            (uninstall.bat)
 echo  [0] Exit
 echo ========================================================
-choice /c 12345670 /n /m "Select an option (0-7): "
+choice /c 123456780 /n /m "Select an option (0-8): "
 
-if errorlevel 8 exit /b
-if errorlevel 7 goto RUN_UNINSTALL
-if errorlevel 6 goto RUN_SETUP
-if errorlevel 5 goto UPDATE_YTDLP
+if errorlevel 9 exit /b
+if errorlevel 8 goto RUN_UNINSTALL
+if errorlevel 7 goto RUN_SETUP
+if errorlevel 6 goto UPDATE_YTDLP
+if errorlevel 5 goto RUN_LYRICS
 if errorlevel 4 goto RUN_PLAYLIST
 if errorlevel 3 goto RUN_RENAMER
 if errorlevel 2 goto RUN_ALBUM
@@ -63,6 +65,10 @@ goto MAIN_MENU
 
 :RUN_PLAYLIST
 call :LAUNCH_SCRIPT "bulk_playlist_generator.bat"
+goto MAIN_MENU
+
+:RUN_LYRICS
+call :LAUNCH_SCRIPT "lyrics_finder.bat"
 goto MAIN_MENU
 
 :UPDATE_YTDLP
